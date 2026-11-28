@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: promptpilot-api
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: python -m pip install .
+    startCommand: promptpilot serve --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: PROMPTPILOT_ALLOWED_ORIGINS
+        value: https://Fuckinsomnia.github.io
+      - key: PROMPTPILOT_HOME
+        value: /tmp/promptpilot

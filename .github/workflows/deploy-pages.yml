@@ -1,0 +1,59 @@
+name: Deploy PromptPilot Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: promptpilot-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build static site with API URL
+        env:
+          PROMPTPILOT_API_URL: ${{ vars.PROMPTPILOT_API_URL }}
+        run: |
+          mkdir -p _site/static
+          cp -R promptpilot/web/static/. _site/static/
+          cp _site/static/index.html _site/index.html
+          python - <<'PY'
+          import os
+          from pathlib import Path
+
+          api_url = os.environ.get("PROMPTPILOT_API_URL", "").strip().rstrip("/")
+          if not api_url.startswith("https://"):
+              raise SystemExit("Set the PROMPTPILOT_API_URL repository variable to your HTTPS API URL.")
+          index = Path("_site/index.html")
+          index.write_text(index.read_text(encoding="utf-8").replace("__PROMPTPILOT_API__", api_url), encoding="utf-8")
+          PY
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

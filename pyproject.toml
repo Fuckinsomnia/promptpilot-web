@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptpilot-cli"
+version = "1.0.0"
+description = "Turn rough ideas into structured, ready-to-use prompts for video, web, apps, and more."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+web = ["flask>=3.0,<4", "flask-cors>=4.0,<5", "waitress>=3.0,<4"]
+
+[project.scripts]
+promptpilot = "promptpilot.cli:main"
+pp = "promptpilot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["promptpilot*"]
+
+[tool.setuptools.package-data]
+"promptpilot.web" = ["static/*"]

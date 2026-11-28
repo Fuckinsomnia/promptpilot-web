@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="description" content="Turn rough ideas into structured, ready-to-use prompts.">
+  <meta name="promptpilot-api" content="__PROMPTPILOT_API__">
+  <title>PromptPilot — Prompt Studio</title>
+  <link rel="stylesheet" href="./static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="PromptPilot home">
+      <span class="brand-mark">PP</span>
+      <span class="brand-copy">PromptPilot<small>Prompt Studio</small></span>
+    </a>
+    <button class="history-button" id="historyToggle" type="button">
+      History <span class="count-badge" id="historyCount">0</span>
+    </button>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">FROM ROUGH IDEA TO READY PROMPT</p>
+        <h1>Make your prompt<br><span>hard to misunderstand.</span></h1>
+        <p class="hero-copy">Choose a craft, add a little direction, and get a structured prompt with clear requirements, constraints, and quality checks.</p>
+      </div>
+      <div class="hero-note">
+        <span class="status-dot"></span>
+        <div><strong>Runs locally</strong><small>No API key. No cloud prompt processing.</small></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel composer" aria-labelledby="composerTitle">
+        <div class="panel-heading">
+          <span class="step-number">01</span>
+          <div><h2 id="composerTitle">Shape the request</h2><p>Pick the kind of result you want.</p></div>
+        </div>
+
+        <div class="type-grid" id="typeGrid" role="radiogroup" aria-label="Prompt type"></div>
+        <p class="type-description" id="typeDescription"></p>
+
+        <label class="field-label" for="idea">Your idea <span>Required</span></label>
+        <div class="textarea-wrap">
+          <textarea id="idea" maxlength="20000" rows="6" placeholder="Example: Create a 30-second launch video for a reusable smart bottle..."></textarea>
+          <span class="character-count" id="characterCount">0 / 20,000</span>
+        </div>
+
+        <div id="dynamicFields" class="dynamic-fields"></div>
+
+        <details class="advanced">
+          <summary>Advanced direction <span>Optional</span></summary>
+          <div class="advanced-grid">
+            <label>Context<input id="context" type="text" placeholder="Background or current situation"></label>
+            <label>Constraints<input id="constraints" type="text" placeholder="Must-haves, limits, deadlines"></label>
+            <label>Output<input id="output" type="text" placeholder="Desired format or deliverable"></label>
+            <label>Avoid<input id="avoid" type="text" placeholder="Elements or approaches to exclude"></label>
+            <label>Language<input id="language" type="text" placeholder="Example: Indonesian"></label>
+            <label>Custom detail<input id="detailInput" type="text" placeholder="camera=slow tracking shot"></label>
+          </div>
+          <button class="text-button" id="addDetail" type="button">Add custom detail</button>
+          <div class="detail-chips" id="detailChips"></div>
+        </details>
+
+        <label class="save-option">
+          <input id="saveToggle" type="checkbox">
+          <span>Save to history on this computer</span>
+        </label>
+
+        <button class="primary-button" id="generateButton" type="button">
+          <span id="generateLabel">Improve my prompt</span>
+          <span class="button-spinner" id="buttonSpinner" aria-hidden="true"></span>
+        </button>
+        <p class="keyboard-hint">Tip: press Ctrl or Cmd + Enter</p>
+      </section>
+
+      <section class="panel output-panel" aria-labelledby="outputTitle">
+        <div class="panel-heading">
+          <span class="step-number">02</span>
+          <div><h2 id="outputTitle">Use the better prompt</h2><p>Copy it into your favorite AI tool.</p></div>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-orbit" aria-hidden="true"><span>P</span></div>
+          <h3>Your improved prompt appears here</h3>
+          <p>Start with an idea on the left. PromptPilot will add the structure and quality checks it needs.</p>
+          <div class="empty-features"><span>Clear goal</span><span>Smart constraints</span><span>Quality checks</span></div>
+        </div>
+
+        <div class="result-state" id="resultState" hidden>
+          <div class="score-card">
+            <div class="score-heading"><span>Prompt structure</span><strong id="scoreLabel">0 → 0</strong></div>
+            <div class="score-track"><span id="scoreBar"></span></div>
+            <p>Heuristic score based on goal, audience, context, constraints, output, and quality checks.</p>
+          </div>
+
+          <div class="improvements">
+            <h3>What improved</h3>
+            <ul id="improvementList"></ul>
+          </div>
+
+          <label class="field-label" for="promptOutput">Improved prompt</label>
+          <textarea class="prompt-output" id="promptOutput" readonly rows="18"></textarea>
+
+          <div class="output-actions">
+            <button class="primary-button compact" id="copyButton" type="button">Copy prompt</button>
+            <button class="secondary-button" id="downloadButton" type="button">Download .txt</button>
+            <button class="secondary-button" id="saveButton" type="button">Save</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="history-dialog" id="historyDialog">
+    <div class="dialog-heading">
+      <div><p class="eyebrow">SAVED ON THIS COMPUTER</p><h2>Prompt history</h2></div>
+      <button class="icon-button" id="closeHistory" type="button" aria-label="Close history">×</button>
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </dialog>
+
+  <footer class="footer">
+    <span>PromptPilot 1.0.0</span>
+    <span>Same Wi-Fi access · History stays on the host computer</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./static/app.js" defer></script>
+</body>
+</html>
